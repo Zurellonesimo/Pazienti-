@@ -382,10 +382,13 @@ function riepilogo(L,list){
    el('span',ETI[p.stato]||p.stato,'pc '+p.prio),motRiga(p,true));
   L.append(b)});
 }
+// ordine: sigla del reparto (settore, reparto, piano), poi stanza, letto e nome; senza sigla completa in fondo
+const siglaOk=p=>!!(p.settore&&p.reparto&&p.piano);
+const perSigla=(a,b)=>(siglaOk(b)-siglaOk(a))||String(a.settore||'').localeCompare(String(b.settore||''))||String(a.reparto||'').localeCompare(String(b.reparto||''))||String(a.piano||'').localeCompare(String(b.piano||''))||String(a.stanza||'').localeCompare(String(b.stanza||''),'it',{numeric:true})||String(a.letto||'').localeCompare(String(b.letto||''),'it',{numeric:true})||String(a.nome||'').localeCompare(String(b.nome||''),'it');
 function render(){renderCal();
  $('tabs').replaceChildren(...Object.keys(gruppi).map(k=>{const b=el('button',k+' ('+vivi().filter(gruppi[k]).length+')');b.type='button';b.setAttribute('aria-pressed',k===tab);b.onclick=()=>{if(k==='Riepilogo')iniziale();else{tab=k;render()}};return b}));
  const list=vivi().filter(gruppi[tab]).filter(p=>[['fs','settore'],['fr','reparto'],['fp','piano'],['fn','repNome']].every(([f,k])=>!$(f).value||p[k]===$(f).value)).filter(p=>{const q=$('fq').value.trim().toLowerCase();return !q||((p.nome||'')+' '+(p.stanza||'')).toLowerCase().includes(q)})
-  .sort((a,b)=>ORD[a.prio]-ORD[b.prio]||(a.settore+a.reparto+a.piano).localeCompare(b.settore+b.reparto+b.piano)||a.stanza.localeCompare(b.stanza,'it',{numeric:true})||a.letto.localeCompare(b.letto,'it',{numeric:true}));
+  .sort(perSigla);
  const L=$('lista');L.replaceChildren();
  if(!list.length&&!(tab==='Riepilogo'&&dati.length))L.append(el('p',dati.length?'Nessun paziente con questi filtri.':'Nessun paziente in elenco. Tocca “Nuovo paziente” per aggiungere il primo.','box mut'));
  if(tab==='Riepilogo'){if(dati.length)riepilogo(L,list);return}
