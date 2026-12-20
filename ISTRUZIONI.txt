@@ -1,0 +1,35 @@
+VISITE AI MALATI - COME INSTALLARLA COME APP
+
+Servono: un account GitHub gratuito (github.com) e circa 15 minuti.
+I nomi dei pulsanti di GitHub possono cambiare un poco: cerca quelli piu simili.
+
+1) CREA IL SITO
+- Su github.com accedi (o crea l'account).
+- Crea un nuovo repository (tasto "New" o "+"). Nome: visite. Deve essere "Public".
+- Nella pagina del repository scegli "Add file" > "Upload files".
+- Carica questi 7 file, tutti insieme:
+  index.html, manifest.webmanifest, sw.js,
+  icon-192.png, icon-512.png, icon-maskable-512.png, apple-touch-icon.png
+- In fondo premi "Commit changes".
+
+2) ATTIVA LA PUBBLICAZIONE
+- Nel repository vai in "Settings" > "Pages".
+- In "Source" scegli "Deploy from a branch", branch "main", cartella "/ (root)". Premi "Save".
+- Dopo 1 o 2 minuti la pagina mostra l'indirizzo, del tipo:
+  https://TUONOME.github.io/visite/
+
+3) INSTALLALA SUL TELEFONO
+- Apri quell'indirizzo con Chrome su Android.
+- Tocca i tre puntini in alto a destra > "Installa app" (oppure "Aggiungi a schermata Home" e poi "Installa").
+- Compare l'icona con il tuo stemma. Aprila da li: si apre a tutto schermo e funziona anche senza internet.
+
+4) PORTA I DATI NELLA NUOVA APP (i dati NON passano da soli)
+- Nella vecchia versione (quella dentro Claude) vai in fondo a "Backup dei dati" e premi "Copia backup".
+- Apri la nuova app, vai in "Backup dei dati", incolla il testo nel riquadro e premi "Ripristina".
+- Controlla che l'elenco e il Calendario siano completi. Tieni la vecchia versione finche non hai verificato.
+
+DA SAPERE
+- Chiunque conosca l'indirizzo puo aprire la pagina, ma i pazienti restano solo nella memoria del tuo telefono e non sono nel sito.
+- Nel codice del sito c'e il pannello con i tuoi contatti (cellulare, email, indirizzo): se il sito e pubblico, si possono leggere.
+- La nuova app e la vecchia hanno dati separati. Fai il backup con regolarita anche con la nuova.
+- Per aggiornare l'app in futuro: sostituisci il file index.html nel repository con quello nuovo ("Add file" > "Upload files"). Chiudi e riapri l'app due volte per vedere la novita.
